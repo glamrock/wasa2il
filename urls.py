@@ -9,8 +9,6 @@ from django.contrib.auth import views as auth_views
 from django.urls import reverse_lazy
 from django.views import static
 
-from registration.backends.default.views import RegistrationView
-
 from core import views as core_views
 
 from django.contrib import admin
@@ -39,10 +37,11 @@ urlpatterns = [
     re_path(r'^accounts/personal-data/', core_views.personal_data, name='personal_data'),
 
     re_path(r'^accounts/sso/', core_views.sso),
-    re_path(r'^accounts/register/$', core_views.Wasa2ilRegistrationView.as_view(), name='registration_register'),
+    # Legacy (django-registration-redux) paths kept for compatibility.
+    re_path(r'^accounts/register/$', core_views.legacy_register_redirect, name='registration_register'),
     re_path(
         r'^accounts/activate/(?P<activation_key>\w+)/$',
-        core_views.Wasa2ilActivationView.as_view(),
+        core_views.legacy_activation,
         name='registration_activate'
     ),
     re_path(
@@ -57,7 +56,7 @@ urlpatterns = [
     # Auðkenni verification.
     path("accounts/verify/", core_views.verify, name="verify"),
 
-    path('accounts/', include('registration.backends.default.urls')),
+    path('accounts/', include('allauth.urls')),
 
     re_path(r'^help/$', TemplateView.as_view(template_name='help/is/index.html')),
     re_path(r'^help/(?P<page>.*)/$', core_views.help),
