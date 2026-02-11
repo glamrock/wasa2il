@@ -12,8 +12,6 @@ from django.db.models import SET_NULL
 from django.contrib.auth.models import User as BaseUser
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
-from registration.signals import user_registered
-
 import inspect
 
 
@@ -130,12 +128,7 @@ class UserProfile(models.Model):
     def get_polity_ids(self):
         return [x.id for x in self.user.polities.all()]
 
-# Make sure registration creates profiles
-def _create_user_profile(**kwargs):
-    UserProfile.objects.get_or_create(user=kwargs['user'])
-
-user_registered.connect(_create_user_profile)
-
+# User profiles are ensured via core.signals.ensure_userprofile
 
 # TODO: Deprecate this function.
 # This function should be deprecated in favor of calling
