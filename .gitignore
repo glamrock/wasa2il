@@ -1,6 +1,10 @@
 # This file enumerates various files/patterns to ignore in git.
 # Please keep this file tidy and neat
 
+.gitignore
+ilwasa-commits.sh
+wasa2il-allauth.patch
+
 # Local environment file
 .env
 

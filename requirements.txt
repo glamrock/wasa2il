@@ -11,7 +11,7 @@ django-crispy-forms
 crispy-bootstrap3
 django-dotenv
 django-prosemirror
-django-registration-redux
+django-allauth==65.14.1
 django-termsandconditions
 django-utils-six
 
