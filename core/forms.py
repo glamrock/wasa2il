@@ -9,8 +9,6 @@ from django.forms import ValidationError
 from django.forms.widgets import ChoiceWidget
 from django.utils.translation import gettext as _
 
-from registration.forms import RegistrationForm
-
 from wasa2il.forms import Wasa2ilForm
 
 from core.models import UserProfile
@@ -49,19 +47,6 @@ class UserProfileForm(Wasa2ilForm):
                     ))
 
         return data
-
-
-class Wasa2ilRegistrationForm(RegistrationForm):
-    username = UsernameField(
-        widget=TextInput(attrs={'autofocus': True}),
-        label=_('Username'),
-        help_text=_('Only letters, numbers and the symbols @/./+/-/_ are allowed.') #_('Aðeins er leyfilegt að nota bókstafi, tölustafi og táknin @/./+/-/_')
-    )
-    email_wanted = TypedChoiceField(
-        choices=((True, _('Yes')), (False, _('No'))),
-        widget=EmailWantedField,
-        label=_('Consent for sending email')
-    )
 
 
 class VerificationForm(Form):
