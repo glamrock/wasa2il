@@ -3,10 +3,11 @@ import time
 
 from django.conf import settings
 from django.contrib.auth import logout
-from registration.backends.simple.views import RegistrationView
+from django.http import HttpResponseGone
+from django.views import View
 
 
-class PreverifiedRegistrationView(RegistrationView):
+class PreverifiedRegistrationView(View):
     """
     A registration backend which accepts e-mail addresses which have been
     validated by icepirate and immediately creates a user.
@@ -29,26 +30,10 @@ class PreverifiedRegistrationView(RegistrationView):
         except (AttributeError, ValueError, IndexError, KeyError):
             return False
 
-    def registration_allowed(self):
-        # Check if there is an email_sig variable that correctly signs
-        # the provided e-mail address. 
+    def dispatch(self, request, *args, **kwargs):
+        """Deprecated.
 
-        email = self.request.GET.get('email')
-        email2 = self.request.POST.get('email')
-        email_sig = self.request.GET.get('email_sig')
-
-        if email2 is None and email_sig is None:
-            return True
-        elif (email2 in (None, email)
-                and self._email_sig_is_ok(email, email_sig)):
-            return RegistrationView.registration_allowed(self)
-        else:
-            return False
-
-    def register(self, form):
-        new_user = RegistrationView.register(self, form)
-        logout(self.request)
-        return new_user
-
-    def get_success_url(self, user=None):
-        return 'registration_activation_complete'
+        This view depended on django-registration-redux. It should be re-implemented
+        using django-allauth if the IcePirate pre-verified signup flow is still needed.
+        """
+        return HttpResponseGone('This endpoint has been deprecated.')
