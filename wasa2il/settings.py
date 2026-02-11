@@ -292,7 +292,9 @@ INSTALLED_APPS = (
 
     'django.contrib.admin',
 
-    'registration',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
     'bootstrapform',
     'diff_match_patch',
     'datetimewidget',
@@ -331,6 +333,9 @@ AUTHENTICATION_BACKENDS = (
 # that this wouldn't improve security for us, it'd just hurt usability.
 #
     'core.authentication.EmailAuthenticationBackend',
+
+    # django-allauth
+    'allauth.account.auth_backends.AuthenticationBackend',
 )
 
 
@@ -359,14 +364,29 @@ TERMS_EXCLUDE_URL_PREFIX_LIST = (
     '/admin/',
     '/help/',
     '/accounts/register/',
+    '/accounts/signup/',
     '/accounts/login/',
     '/accounts/logout/',
+    '/accounts/confirm-email/',
     '/accounts/verify/',
 )
 
 AUTH_PROFILE_MODULE = "core.UserProfile"
 ACCOUNT_ACTIVATION_DAYS = 7
 LOGIN_REDIRECT_URL = "/"
+
+# django-allauth configuration
+SITE_ID = 1
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_EMAIL_VERIFICATION = "mandatory"
+ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+
+# Keep the old flow: confirm email -> accept terms -> verify
+ACCOUNT_EMAIL_CONFIRMATION_AUTHENTICATED_REDIRECT_URL = "/terms/accept/?returnTo=/accounts/verify/"
+ACCOUNT_EMAIL_CONFIRMATION_ANONYMOUS_REDIRECT_URL = "/accounts/login/?next=/terms/accept/?returnTo=/accounts/verify/"
+
+ACCOUNT_FORMS = {"signup": "core.allauth_forms.Wasa2ilSignupForm"}
 
 TEST_RUNNER = 'django.test.runner.DiscoverRunner'
 
